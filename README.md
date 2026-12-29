@@ -35,6 +35,7 @@ Without it, copy the folder `custom_components/energy_tracker_import` into the `
 - Without a factor, gas can be imported in m³. To get kWh, use the factor from your bill, for example 11.
 - Costs contain the price per unit only, not the base fee. Days before the first price cost 0.
 - Virtual meters are not supported.
+- If something does not work, choose **Download diagnostics** in the menu of the integration and attach the file to your issue. It does not contain your token.
 - Removing a meter or the integration keeps the imported data. Delete it under **Developer tools > Statistics** if you do not need it.
 
 ## Development

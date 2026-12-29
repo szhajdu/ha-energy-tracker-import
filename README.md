@@ -2,7 +2,12 @@
 
 Imports your meters from [Energy Tracker](https://www.energy-tracker.app) into Home Assistant's long-term statistics, so they can be used in the Energy dashboard. It only reads from Energy Tracker.
 
-This is an independent project, not affiliated with or supported by Energy Tracker. It uses their public API and their official Python client. Their own [integration](https://github.com/energy-tracker/home-assistant-energy-tracker) works the other way round and sends readings to Energy Tracker.
+## Why this exists
+
+The [official integration](https://github.com/energy-tracker/home-assistant-energy-tracker) sends readings from Home Assistant to Energy Tracker, but does not read anything back. This was [requested](https://github.com/energy-tracker/home-assistant-energy-tracker/issues/2), and the developers plan to support more of their API later. This project fills the gap until then. Once the official integration can do the same, please use that one.
+
+- **Independent:** it is not affiliated with or supported by Energy Tracker. It uses their public API and their official Python client. Please report problems [here](https://github.com/szhajdu/ha-energy-tracker-import/issues), not to them.
+- **AI-generated:** all code, tests and documentation were written by AI (Claude) under human direction. Automated tests cover the code, and it was tried with a real Energy Tracker account. Use it at your own risk.
 
 ## Install
 

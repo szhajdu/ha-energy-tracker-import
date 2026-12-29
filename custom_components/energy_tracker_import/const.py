@@ -12,6 +12,7 @@ CONF_FACTOR = "factor"
 CONF_METER_TYPE = "meter_type"
 CONF_PRICE = "price"
 CONF_PRICES = "prices"
+CONF_STATISTIC_KEY = "statistic_key"
 CONF_UNIT = "unit"
 CONF_VALID_FROM = "valid_from"
 

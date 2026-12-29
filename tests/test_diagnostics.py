@@ -27,6 +27,7 @@ async def test_diagnostics_hide_private_data(
                 "name": "Gas",
                 "settings": {
                     "device_id": "**REDACTED**",
+                    "statistic_key": "gas",
                     "meter_type": "gas",
                     "unit": "kWh",
                     "factor": 11.0,

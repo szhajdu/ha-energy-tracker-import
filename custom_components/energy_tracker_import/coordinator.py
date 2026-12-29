@@ -29,6 +29,7 @@ from .const import (
     CONF_FACTOR,
     CONF_PRICE,
     CONF_PRICES,
+    CONF_STATISTIC_KEY,
     CONF_UNIT,
     CONF_VALID_FROM,
     DOMAIN,
@@ -158,7 +159,7 @@ class EnergyTrackerImportCoordinator(DataUpdateCoordinator[dict[str, MeterState]
             # Too few readings. Keep what was imported before.
             return MeterState(series.last_reading)
 
-        usage_id, cost_id = statistic_ids(device_id)
+        usage_id, cost_id = statistic_ids(meter.data[CONF_STATISTIC_KEY])
         unit: str = meter.data[CONF_UNIT]
         written = await async_import_rows(
             self.hass,

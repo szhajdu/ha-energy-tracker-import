@@ -15,8 +15,8 @@ from pytest_homeassistant_custom_component.components.recorder.common import (
 BERLIN = ZoneInfo("Europe/Berlin")
 GAS_ID = "11111111-aaaa-4bbb-8ccc-222222222222"
 WATER_ID = "33333333-aaaa-4bbb-8ccc-444444444444"
-USAGE = "energy_tracker_import:11111111_aaaa_4bbb_8ccc_222222222222_usage"
-COST = "energy_tracker_import:11111111_aaaa_4bbb_8ccc_222222222222_cost"
+USAGE = "energy_tracker_import:gas_usage"
+COST = "energy_tracker_import:gas_cost"
 SYNC_BUTTON = "button.gas_sync_now"
 LAST_READING = "sensor.gas_last_reading"
 

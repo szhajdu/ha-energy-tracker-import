@@ -65,6 +65,7 @@ def entry() -> MockConfigEntry:
     return MockConfigEntry(
         domain=DOMAIN,
         title="Home",
+        minor_version=2,
         data={CONF_TOKEN: "token"},
         subentries_data=[
             ConfigSubentryData(
@@ -73,6 +74,7 @@ def entry() -> MockConfigEntry:
                 unique_id=GAS_ID,
                 data={
                     "device_id": GAS_ID,
+                    "statistic_key": "gas",
                     "meter_type": "gas",
                     "unit": "kWh",
                     "factor": 11.0,

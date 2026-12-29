@@ -44,6 +44,7 @@ from .const import (
     CONF_METER_TYPE,
     CONF_PRICE,
     CONF_PRICES,
+    CONF_STATISTIC_KEY,
     CONF_UNIT,
     CONF_VALID_FROM,
     DOMAIN,
@@ -53,6 +54,7 @@ from .const import (
     UNITS,
     MeterType,
 )
+from .importer import new_statistic_key
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -110,6 +112,7 @@ class EnergyTrackerImportConfigFlow(ConfigFlow, domain=DOMAIN):
     """Add an Energy Tracker account."""
 
     VERSION = 1
+    MINOR_VERSION = 2
 
     @classmethod
     @callback
@@ -295,9 +298,12 @@ class MeterFlow(ConfigSubentryFlow):
                     CONF_METER_TYPE: self._type.value,
                 }
                 if reconfigure:
+                    meter = self._get_reconfigure_subentry()
+                    data[CONF_STATISTIC_KEY] = meter.data[CONF_STATISTIC_KEY]
                     return self.async_update_and_abort(
-                        self._get_entry(), self._get_reconfigure_subentry(), data=data
+                        self._get_entry(), meter, data=data
                     )
+                data[CONF_STATISTIC_KEY] = new_statistic_key(self.hass, self._title)
                 return self.async_create_entry(
                     title=self._title, data=data, unique_id=self._device_id
                 )

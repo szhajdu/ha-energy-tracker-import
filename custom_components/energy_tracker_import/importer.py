@@ -18,16 +18,74 @@ from homeassistant.helpers.recorder import get_instance
 from homeassistant.util import dt as dt_util
 from homeassistant.util import slugify
 
-from .const import DOMAIN
+from .const import CONF_STATISTIC_KEY, DOMAIN
 from .series import Row, changed_rows
 
 _BEGINNING = datetime(1970, 1, 1, tzinfo=dt_util.UTC)
 
 
-def statistic_ids(device_id: str) -> tuple[str, str]:
+def new_statistic_key(hass: HomeAssistant, name: str) -> str:
+    """Return a readable key for the statistics of a new meter.
+
+    Like an entity ID, it is made from the name once and does not change later.
+    """
+    used = {
+        subentry.data.get(CONF_STATISTIC_KEY)
+        for entry in hass.config_entries.async_entries(DOMAIN)
+        for subentry in entry.subentries.values()
+    }
+    key = base = slugify(name)
+    number = 1
+    while key in used:
+        number += 1
+        key = f"{base}_{number}"
+    return key
+
+
+def statistic_ids(key: str) -> tuple[str, str]:
     """Return the usage and cost statistic IDs of a meter."""
-    base = f"{DOMAIN}:{slugify(device_id)}"
-    return f"{base}_usage", f"{base}_cost"
+    return f"{DOMAIN}:{key}_usage", f"{DOMAIN}:{key}_cost"
+
+
+async def async_move_statistics(
+    hass: HomeAssistant, old_key: str, new_key: str
+) -> None:
+    """Move the statistics of a meter to another key.
+
+    Home Assistant can only rename the statistics of entities.
+    """
+    recorder = get_instance(hass)
+    new_ids = dict(zip(statistic_ids(old_key), statistic_ids(new_key), strict=True))
+    metadata = await recorder.async_add_executor_job(
+        partial(get_metadata, hass, statistic_ids=set(new_ids))
+    )
+    stored = await recorder.async_add_executor_job(
+        statistics_during_period,
+        hass,
+        _BEGINNING,
+        None,
+        set(new_ids),
+        "hour",
+        None,
+        {"state", "sum"},
+    )
+    for old_id, rows in stored.items():
+        async_add_external_statistics(
+            hass,
+            StatisticMetaData(
+                **{**metadata[old_id][1], "statistic_id": new_ids[old_id]}
+            ),
+            [
+                StatisticData(
+                    start=dt_util.utc_from_timestamp(row["start"]),
+                    state=row["state"] or 0.0,
+                    sum=row["sum"] or 0.0,
+                )
+                for row in rows
+            ],
+        )
+    # The recorder works through its queue in order, so the copy comes first.
+    recorder.async_clear_statistics(list(new_ids))
 
 
 async def async_import_rows(

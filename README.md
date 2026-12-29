@@ -30,6 +30,7 @@ Click the button and download the integration. Without the Marketplace, copy the
 
 - The first import covers all readings. After that, data is updated once a day and whenever you press **Sync now**.
 - Energy Tracker spreads usage evenly between two readings. The more often you read a meter, the better the charts. Each day is stored as one value.
+- The statistics are called `energy_tracker_import:gas_usage` and `energy_tracker_import:gas_cost`, after the name of the meter when you add it. Renaming the meter later does not change them.
 - Corrected or deleted readings are taken over with the next import.
 - Without a factor, gas can be imported in m³. To get kWh, use the factor from your bill, for example 11.
 - Costs contain the price per unit only, not the base fee. Days before the first price cost 0.

@@ -132,6 +132,7 @@ async def test_add_meter(hass: HomeAssistant, loaded: MockConfigEntry) -> None:
     assert meter.title == "Water"
     assert meter.data == {
         "device_id": WATER_ID,
+        "statistic_key": "water",
         "meter_type": "water",
         "unit": "m³",
         "prices": [price("2025-01-01", 2), price("2026-01-01", 3)],
@@ -203,6 +204,7 @@ async def test_change_meter(hass: HomeAssistant, loaded: MockConfigEntry) -> Non
     meter = next(iter(loaded.subentries.values()))
     assert meter.data == {
         "device_id": GAS_ID,
+        "statistic_key": "gas",
         "meter_type": "gas",
         "unit": "m³",
         "prices": [],
@@ -230,3 +232,27 @@ async def test_type_is_suggested(
     step = await flows.async_configure(flow["flow_id"], {"device_id": "id"})
     assert step["data_schema"] is not None
     assert step["data_schema"]({}) == {"meter_type": meter_type}
+
+
+@pytest.mark.parametrize(
+    ("name", "key"), [("Gas", "gas_2"), ("Gaszähler 1.OG", "gaszahler_1_og")]
+)
+async def test_statistics_get_a_readable_unique_name(
+    hass: HomeAssistant,
+    client: MagicMock,
+    loaded: MockConfigEntry,
+    name: str,
+    key: str,
+) -> None:
+    client.devices.list_standard.return_value = [DeviceSummaryDto("id", name, "/")]
+    flows = hass.config_entries.subentries
+    flow = await flows.async_init(
+        (loaded.entry_id, "meter"), context={"source": SOURCE_USER}
+    )
+    for values in ({"device_id": "id"}, {"meter_type": "gas"}, {"unit": "m³"}):
+        await flows.async_configure(flow["flow_id"], values)
+    await hass.async_block_till_done()
+    meter = next(m for m in loaded.subentries.values() if m.unique_id == "id")
+    assert meter.data["statistic_key"] == key
+    assert await stored_sums(hass, f"energy_tracker_import:{key}_usage")
+    assert (await stored_sums(hass, USAGE))[-1] == 220

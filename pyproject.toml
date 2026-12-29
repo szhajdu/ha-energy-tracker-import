@@ -1,6 +1,6 @@
 [project]
 name = "ha-energy-tracker-import"
-version = "0.1.0"
+version = "0.2.0"
 description = "Imports meters from Energy Tracker into Home Assistant's long-term statistics"
 readme = "README.md"
 requires-python = ">=3.14.2"

@@ -1,0 +1,58 @@
+# Energy Tracker Import for Home Assistant
+
+Imports your meters from [Energy Tracker](https://www.energy-tracker.app) into Home Assistant's long-term statistics, so they can be used in the Energy dashboard. It only reads from Energy Tracker.
+
+This is an unofficial integration. The official one works the other way round and sends readings to Energy Tracker.
+
+## Install
+
+Needs Home Assistant 2026.10 or newer.
+
+With the Marketplace (formerly HACS):
+
+1. Open the Marketplace in Home Assistant, choose **Custom repositories** in the menu and add `https://github.com/szhajdu/ha-energy-tracker-import` as an **Integration**.
+2. Download **Energy Tracker Import** and restart Home Assistant.
+
+Without it, copy the folder `custom_components/energy_tracker_import` into the `custom_components` folder of your configuration and restart Home Assistant.
+
+## Set up
+
+1. In Energy Tracker, open **API > Access Tokens** and create a token with the permissions `read:measuring-device` and `read:daily-values`.
+2. In Home Assistant, open **Settings > Devices & services > Add integration**, choose **Energy Tracker Import** and paste the token.
+3. Choose **Add meter** for each meter you want to import. Select its type and unit. Factor and prices are optional.
+4. Open **Settings > Dashboards > Energy** and add the meter there. If you entered prices, choose **Use an entity tracking the total costs** and select the statistic that ends in "cost".
+
+## Good to know
+
+- The first import covers all readings. After that, data is updated once a day and whenever you press **Sync now**.
+- Energy Tracker spreads usage evenly between two readings. The more often you read a meter, the better the charts. Each day is stored as one value.
+- Corrected or deleted readings are taken over with the next import.
+- Without a factor, gas can be imported in m³. To get kWh, use the factor from your bill, for example 11.
+- Costs contain the price per unit only, not the base fee. Days before the first price cost 0.
+- Virtual meters are not supported.
+- Removing a meter or the integration keeps the imported data. Delete it under **Developer tools > Statistics** if you do not need it.
+
+## Development
+
+You only need Docker and `make`, all tools run in containers.
+
+| Command | What it does |
+|---|---|
+| `make check` | Everything that runs on GitHub |
+| `make lint` | Style and formatting with Ruff |
+| `make types` | Types with mypy in strict mode |
+| `make test` | Tests with pytest, `make test ARGS="-k token"` for some of them |
+| `make hassfest` | Home Assistant's own checks for integrations |
+| `make format` | Fixes style and formatting |
+| `make update` | Updates the locked dependencies |
+| `make up` | Starts a Home Assistant at http://localhost:8124 to try the integration, `make down` stops it |
+
+Dependencies are managed by [uv](https://docs.astral.sh/uv/). With uv installed, everything also works without Docker, for example `uv run pytest`. To check each commit, run `uv run pre-commit install` once.
+
+`series.py` contains the calculation and does not depend on Home Assistant. `importer.py` writes to the statistics, `coordinator.py` connects both with the Energy Tracker API.
+
+To publish a version, change it in `manifest.json` and `pyproject.toml`, then create a GitHub release with the tag `v` and the version.
+
+## License
+
+[MIT](LICENSE)

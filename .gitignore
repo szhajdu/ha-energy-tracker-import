@@ -1,0 +1,7 @@
+.DS_Store
+.coverage
+.idea/
+.venv/
+__pycache__/
+dev/login.txt
+.pytest_cache/

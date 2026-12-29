@@ -1,0 +1,22 @@
+{
+  "domain": "energy_tracker_import",
+  "name": "Energy Tracker Import",
+  "codeowners": [
+    "@szhajdu"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "recorder"
+  ],
+  "documentation": "https://github.com/szhajdu/ha-energy-tracker-import",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/szhajdu/ha-energy-tracker-import/issues",
+  "loggers": [
+    "energy_tracker_api"
+  ],
+  "requirements": [
+    "energy-tracker-api>=3.2.0,<4"
+  ],
+  "version": "0.1.0"
+}

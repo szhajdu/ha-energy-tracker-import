@@ -1,0 +1,148 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Energy Tracker",
+        "description": "Connect an Energy Tracker account. Data is only read, never changed.",
+        "data": {
+          "token": "Access token"
+        },
+        "data_description": {
+          "token": "Create it in Energy Tracker under API > Access Tokens. It needs the permissions read:measuring-device and read:daily-values."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Energy Tracker",
+        "description": "Energy Tracker rejected the token. Enter a new one.",
+        "data": {
+          "token": "Access token"
+        },
+        "data_description": {
+          "token": "Create it in Energy Tracker under API > Access Tokens. It needs the permissions read:measuring-device and read:daily-values."
+        }
+      },
+      "reconfigure": {
+        "title": "Energy Tracker",
+        "description": "Enter a new token for this account.",
+        "data": {
+          "token": "Access token"
+        },
+        "data_description": {
+          "token": "Create it in Energy Tracker under API > Access Tokens. It needs the permissions read:measuring-device and read:daily-values."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The token is invalid or expired.",
+      "missing_scopes": "The token needs the permissions read:measuring-device and read:daily-values.",
+      "cannot_connect": "Could not reach Energy Tracker. Try again later.",
+      "unknown": "Unexpected error. See the log for details."
+    },
+    "abort": {
+      "already_configured": "This token is already in use.",
+      "reauth_successful": "Saved.",
+      "reconfigure_successful": "Saved."
+    }
+  },
+  "config_subentries": {
+    "meter": {
+      "entry_type": "Meter",
+      "initiate_flow": {
+        "user": "Add meter",
+        "reconfigure": "Edit meter"
+      },
+      "step": {
+        "user": {
+          "title": "Add meter",
+          "data": {
+            "device_id": "Meter"
+          }
+        },
+        "type": {
+          "title": "{meter}",
+          "description": "What does this meter measure?",
+          "data": {
+            "meter_type": "Type"
+          }
+        },
+        "values": {
+          "title": "{meter}",
+          "data": {
+            "unit": "Unit",
+            "factor": "Factor",
+            "prices": "Prices"
+          },
+          "data_description": {
+            "unit": "Unit of the imported values. With a factor, this is the unit after multiplying.",
+            "factor": "Optional. Values are multiplied by it, for example 11 to turn m³ of gas into kWh."
+          },
+          "description": "Prices are optional. Enter them in {currency} per unit below. Each price applies from its start date until the next one."
+        }
+      },
+      "error": {
+        "invalid_factor": "The factor must be greater than 0.",
+        "duplicate_date": "Each start date can only be used once.",
+        "invalid_prices": "Each price must be a number."
+      },
+      "abort": {
+        "invalid_auth": "The token is invalid or expired.",
+        "cannot_connect": "Could not reach Energy Tracker. Try again later.",
+        "no_meters": "All meters of this account have already been added.",
+        "reconfigure_successful": "Saved."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "sync": {
+        "name": "Sync now"
+      }
+    },
+    "sensor": {
+      "last_reading": {
+        "name": "Last reading"
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": {
+      "message": "Energy Tracker rejected the token."
+    },
+    "rate_limited": {
+      "message": "Energy Tracker received too many requests. The import will be tried again later."
+    },
+    "cannot_connect": {
+      "message": "Could not import from Energy Tracker: {error}"
+    }
+  },
+  "issues": {
+    "meter_missing": {
+      "title": "{meter} not found in Energy Tracker",
+      "description": "The meter {meter} no longer exists or belongs to another account. Data imported so far is kept. Remove the meter from this integration if you do not need it anymore."
+    },
+    "meter_unusable": {
+      "title": "{meter} cannot be calculated",
+      "description": "Energy Tracker cannot calculate daily values for {meter}. Check its readings in Energy Tracker. Data imported so far is kept."
+    }
+  },
+  "selector": {
+    "meter_type": {
+      "options": {
+        "electricity": "Electricity",
+        "gas": "Gas",
+        "water": "Water",
+        "other": "Other"
+      }
+    },
+    "prices": {
+      "fields": {
+        "valid_from": {
+          "name": "Valid from"
+        },
+        "price": {
+          "name": "Price"
+        }
+      }
+    }
+  }
+}

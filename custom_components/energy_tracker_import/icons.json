@@ -1,0 +1,14 @@
+{
+  "entity": {
+    "button": {
+      "sync": {
+        "default": "mdi:sync"
+      }
+    },
+    "sensor": {
+      "last_reading": {
+        "default": "mdi:counter"
+      }
+    }
+  }
+}

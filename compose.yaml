@@ -1,0 +1,42 @@
+name: energy-tracker-import
+
+services:
+  # Development tools, managed by uv
+  dev:
+    image: ghcr.io/astral-sh/uv:python3.14-trixie
+    profiles: [tools]
+    working_dir: /app
+    environment:
+      UV_CACHE_DIR: /cache/uv
+      UV_LINK_MODE: copy
+      UV_PROJECT_ENVIRONMENT: /venv
+      COVERAGE_FILE: /tmp/coverage
+      MYPY_CACHE_DIR: /cache/mypy
+      PRE_COMMIT_HOME: /cache/pre-commit
+      PYTHONDONTWRITEBYTECODE: "1"
+      RUFF_CACHE_DIR: /cache/ruff
+    volumes:
+      - .:/app
+      - cache:/cache
+      - venv:/venv
+
+  # Home Assistant's own checks for integrations
+  hassfest:
+    image: ghcr.io/home-assistant/hassfest
+    platform: linux/amd64
+    profiles: [tools]
+    volumes: ["./custom_components:/github/workspace/custom_components:ro"]
+
+  # A Home Assistant to try the integration
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:${HA_VERSION:-stable}
+    ports: ["127.0.0.1:8124:8123"]
+    volumes:
+      - config:/config
+      - ./dev/configuration.yaml:/config/configuration.yaml:ro
+      - ./custom_components:/config/custom_components:ro
+
+volumes:
+  cache:
+  config:
+  venv:

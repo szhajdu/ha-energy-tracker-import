@@ -1,0 +1,19 @@
+# Configuration of the Home Assistant that `make up` starts.
+homeassistant:
+  name: Energy Tracker Import
+  time_zone: Europe/Berlin
+  currency: EUR
+  country: DE
+  unit_system: metric
+
+config:
+energy:
+frontend:
+history:
+recorder:
+repairs:
+
+logger:
+  default: warning
+  logs:
+    custom_components.energy_tracker_import: debug

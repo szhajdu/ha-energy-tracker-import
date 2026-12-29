@@ -1,0 +1,148 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Energy Tracker",
+        "description": "Verbinde ein Energy-Tracker-Konto. Daten werden nur gelesen, nie geändert.",
+        "data": {
+          "token": "Zugriffstoken"
+        },
+        "data_description": {
+          "token": "Erstelle ihn in Energy Tracker unter API > Access Tokens. Er braucht die Berechtigungen read:measuring-device und read:daily-values."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Energy Tracker",
+        "description": "Energy Tracker hat den Token abgelehnt. Gib einen neuen ein.",
+        "data": {
+          "token": "Zugriffstoken"
+        },
+        "data_description": {
+          "token": "Erstelle ihn in Energy Tracker unter API > Access Tokens. Er braucht die Berechtigungen read:measuring-device und read:daily-values."
+        }
+      },
+      "reconfigure": {
+        "title": "Energy Tracker",
+        "description": "Gib einen neuen Token für dieses Konto ein.",
+        "data": {
+          "token": "Zugriffstoken"
+        },
+        "data_description": {
+          "token": "Erstelle ihn in Energy Tracker unter API > Access Tokens. Er braucht die Berechtigungen read:measuring-device und read:daily-values."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Der Token ist ungültig oder abgelaufen.",
+      "missing_scopes": "Der Token braucht die Berechtigungen read:measuring-device und read:daily-values.",
+      "cannot_connect": "Energy Tracker ist nicht erreichbar. Versuche es später erneut.",
+      "unknown": "Unerwarteter Fehler. Details stehen im Protokoll."
+    },
+    "abort": {
+      "already_configured": "Dieser Token wird bereits verwendet.",
+      "reauth_successful": "Gespeichert.",
+      "reconfigure_successful": "Gespeichert."
+    }
+  },
+  "config_subentries": {
+    "meter": {
+      "entry_type": "Zähler",
+      "initiate_flow": {
+        "user": "Zähler hinzufügen",
+        "reconfigure": "Zähler bearbeiten"
+      },
+      "step": {
+        "user": {
+          "title": "Zähler hinzufügen",
+          "data": {
+            "device_id": "Zähler"
+          }
+        },
+        "type": {
+          "title": "{meter}",
+          "description": "Was misst dieser Zähler?",
+          "data": {
+            "meter_type": "Art"
+          }
+        },
+        "values": {
+          "title": "{meter}",
+          "data": {
+            "unit": "Einheit",
+            "factor": "Faktor",
+            "prices": "Preise"
+          },
+          "data_description": {
+            "unit": "Einheit der importierten Werte. Mit Faktor ist es die Einheit nach der Multiplikation.",
+            "factor": "Optional. Die Werte werden damit multipliziert, zum Beispiel 11 für Gas von m³ in kWh."
+          },
+          "description": "Preise sind optional. Gib sie in {currency} pro unten gewählter Einheit ein. Jeder Preis gilt ab seinem Startdatum bis zum nächsten."
+        }
+      },
+      "error": {
+        "invalid_factor": "Der Faktor muss größer als 0 sein.",
+        "duplicate_date": "Jedes Startdatum darf nur einmal vorkommen.",
+        "invalid_prices": "Jeder Preis muss eine Zahl sein."
+      },
+      "abort": {
+        "invalid_auth": "Der Token ist ungültig oder abgelaufen.",
+        "cannot_connect": "Energy Tracker ist nicht erreichbar. Versuche es später erneut.",
+        "no_meters": "Alle Zähler dieses Kontos sind bereits hinzugefügt.",
+        "reconfigure_successful": "Gespeichert."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "sync": {
+        "name": "Jetzt synchronisieren"
+      }
+    },
+    "sensor": {
+      "last_reading": {
+        "name": "Letzte Ablesung"
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": {
+      "message": "Energy Tracker hat den Token abgelehnt."
+    },
+    "rate_limited": {
+      "message": "Energy Tracker hat zu viele Anfragen erhalten. Der Import wird später erneut versucht."
+    },
+    "cannot_connect": {
+      "message": "Import aus Energy Tracker fehlgeschlagen: {error}"
+    }
+  },
+  "issues": {
+    "meter_missing": {
+      "title": "{meter} in Energy Tracker nicht gefunden",
+      "description": "Der Zähler {meter} existiert nicht mehr oder gehört zu einem anderen Konto. Bisher importierte Daten bleiben erhalten. Entferne den Zähler aus dieser Integration, wenn du ihn nicht mehr brauchst."
+    },
+    "meter_unusable": {
+      "title": "{meter} kann nicht berechnet werden",
+      "description": "Energy Tracker kann für {meter} keine Tageswerte berechnen. Prüfe die Zählerstände in Energy Tracker. Bisher importierte Daten bleiben erhalten."
+    }
+  },
+  "selector": {
+    "meter_type": {
+      "options": {
+        "electricity": "Strom",
+        "gas": "Gas",
+        "water": "Wasser",
+        "other": "Sonstiges"
+      }
+    },
+    "prices": {
+      "fields": {
+        "valid_from": {
+          "name": "Gültig ab"
+        },
+        "price": {
+          "name": "Preis"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Energy Tracker",
+        "description": "Energy Tracker-fiók csatlakoztatása. Az adatokat csak olvassa, soha nem módosítja.",
+        "data": {
+          "token": "Hozzáférési token"
+        },
+        "data_description": {
+          "token": "Az Energy Trackerben hozd létre: API > Access Tokens. A read:measuring-device és a read:daily-values jog kell hozzá."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Energy Tracker",
+        "description": "Az Energy Tracker elutasította a tokent. Adj meg egy újat.",
+        "data": {
+          "token": "Hozzáférési token"
+        },
+        "data_description": {
+          "token": "Az Energy Trackerben hozd létre: API > Access Tokens. A read:measuring-device és a read:daily-values jog kell hozzá."
+        }
+      },
+      "reconfigure": {
+        "title": "Energy Tracker",
+        "description": "Adj meg új tokent ehhez a fiókhoz.",
+        "data": {
+          "token": "Hozzáférési token"
+        },
+        "data_description": {
+          "token": "Az Energy Trackerben hozd létre: API > Access Tokens. A read:measuring-device és a read:daily-values jog kell hozzá."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "A token érvénytelen vagy lejárt.",
+      "missing_scopes": "A tokenhez a read:measuring-device és a read:daily-values jog kell.",
+      "cannot_connect": "Az Energy Tracker nem érhető el. Próbáld újra később.",
+      "unknown": "Váratlan hiba. A részletek a naplóban vannak."
+    },
+    "abort": {
+      "already_configured": "Ez a token már használatban van.",
+      "reauth_successful": "Mentve.",
+      "reconfigure_successful": "Mentve."
+    }
+  },
+  "config_subentries": {
+    "meter": {
+      "entry_type": "Mérő",
+      "initiate_flow": {
+        "user": "Mérő hozzáadása",
+        "reconfigure": "Mérő szerkesztése"
+      },
+      "step": {
+        "user": {
+          "title": "Mérő hozzáadása",
+          "data": {
+            "device_id": "Mérő"
+          }
+        },
+        "type": {
+          "title": "{meter}",
+          "description": "Mit mér ez a mérő?",
+          "data": {
+            "meter_type": "Típus"
+          }
+        },
+        "values": {
+          "title": "{meter}",
+          "data": {
+            "unit": "Mértékegység",
+            "factor": "Szorzó",
+            "prices": "Árak"
+          },
+          "data_description": {
+            "unit": "Az importált értékek mértékegysége. Szorzó esetén a szorzás utáni egység.",
+            "factor": "Nem kötelező. Ezzel szorozza az értékeket, például 11-gyel, ha a gáz m³ helyett kWh-ban kell."
+          },
+          "description": "Az árak megadása nem kötelező. {currency} pénznemben, az alább választott egységre add meg őket. Minden ár a kezdő dátumától a következőig érvényes."
+        }
+      },
+      "error": {
+        "invalid_factor": "A szorzónak 0-nál nagyobbnak kell lennie.",
+        "duplicate_date": "Egy kezdő dátum csak egyszer szerepelhet.",
+        "invalid_prices": "Minden árnak számnak kell lennie."
+      },
+      "abort": {
+        "invalid_auth": "A token érvénytelen vagy lejárt.",
+        "cannot_connect": "Az Energy Tracker nem érhető el. Próbáld újra később.",
+        "no_meters": "A fiók összes mérője hozzá van már adva.",
+        "reconfigure_successful": "Mentve."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "sync": {
+        "name": "Szinkronizálás most"
+      }
+    },
+    "sensor": {
+      "last_reading": {
+        "name": "Utolsó leolvasás"
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": {
+      "message": "Az Energy Tracker elutasította a tokent."
+    },
+    "rate_limited": {
+      "message": "Az Energy Tracker túl sok kérést kapott. Az importálás később újraindul."
+    },
+    "cannot_connect": {
+      "message": "Nem sikerült az importálás az Energy Trackerből: {error}"
+    }
+  },
+  "issues": {
+    "meter_missing": {
+      "title": "{meter} nem található az Energy Trackerben",
+      "description": "A(z) {meter} mérő már nem létezik, vagy másik fiókhoz tartozik. Az eddig importált adatok megmaradnak. Ha már nem kell, távolítsd el a mérőt ebből az integrációból."
+    },
+    "meter_unusable": {
+      "title": "{meter} nem számolható",
+      "description": "Az Energy Tracker nem tud napi értékeket számolni ehhez: {meter}. Ellenőrizd az óraállásokat az Energy Trackerben. Az eddig importált adatok megmaradnak."
+    }
+  },
+  "selector": {
+    "meter_type": {
+      "options": {
+        "electricity": "Áram",
+        "gas": "Gáz",
+        "water": "Víz",
+        "other": "Egyéb"
+      }
+    },
+    "prices": {
+      "fields": {
+        "valid_from": {
+          "name": "Kezdő dátum"
+        },
+        "price": {
+          "name": "Ár"
+        }
+      }
+    }
+  }
+}

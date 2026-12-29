@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [lint, types, test, hassfest]
+        target: [lint, types, test]
     steps:
       - uses: actions/checkout@v7
       - run: make ${{ matrix.target }}

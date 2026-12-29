@@ -1,10 +1,16 @@
 {
   "domain": "energy_tracker_import",
   "name": "Energy Tracker Import",
+  "categories": [
+    "energy.meters_monitoring"
+  ],
   "codeowners": [
     "@szhajdu"
   ],
   "config_flow": true,
+  "connectivity": [
+    "cloud"
+  ],
   "dependencies": [
     "recorder"
   ],

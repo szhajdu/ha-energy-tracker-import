@@ -9,16 +9,15 @@ The [official integration](https://github.com/energy-tracker/home-assistant-ener
 - **Independent:** it is not affiliated with or supported by Energy Tracker. It uses their public API and their official Python client. Please report problems [here](https://github.com/szhajdu/ha-energy-tracker-import/issues), not to them.
 - **AI-generated:** all code, tests and documentation were written by AI (Claude) under human direction. Automated tests cover the code, and it was tried with a real Energy Tracker account. Use it at your own risk.
 
+<!-- ha-marketplace:exclude-start -->
 ## Install
 
 Needs Home Assistant 2026.10 or newer.
 
-With the Marketplace (formerly HACS):
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=szhajdu&repository=ha-energy-tracker-import&category=integration)
 
-1. Open the Marketplace in Home Assistant, choose **Custom repositories** in the menu and add `https://github.com/szhajdu/ha-energy-tracker-import` as an **Integration**.
-2. Download **Energy Tracker Import** and restart Home Assistant.
-
-Without it, copy the folder `custom_components/energy_tracker_import` into the `custom_components` folder of your configuration and restart Home Assistant.
+Click the button and download the integration. Without the Marketplace, copy the folder `custom_components/energy_tracker_import` into the `custom_components` folder of your configuration and restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
 ## Set up
 
@@ -44,7 +43,7 @@ You only need Docker and `make`, all tools run in containers.
 
 | Command | What it does |
 |---|---|
-| `make check` | Everything that runs on GitHub |
+| `make check` | All checks. GitHub also validates the repository for the Marketplace |
 | `make lint` | Style and formatting with Ruff |
 | `make types` | Types with mypy in strict mode |
 | `make test` | Tests with pytest, `make test ARGS="-k token"` for some of them |

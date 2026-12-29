@@ -11,7 +11,7 @@ DEV = $(COMPOSE) run --rm -T dev uv run
 help: ## Show this list
 	@awk -F ':.*## ' '/^[a-z]+:.*## / { printf "make %-10s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
 
-check: lint types test hassfest ## Run everything that runs on GitHub
+check: lint types test hassfest ## Run all checks that work locally
 
 lint: ## Check style and formatting
 	$(DEV) ruff check
